@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <h2>Cloud Dashboard</h2>
+        </div>
+    <h1>Cloud Dashboard</h1>
+    <div class="sats">
+        <div class="stat-card">
+            <h3>Total Resources</h3>
+            <p>{{ total_resources }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Running</h3>
+            <p>{{ running_resources }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Stopped</h3>
+            <p>{{ stopped_resources }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Active</h3>
+            <p>{{ active_resources }}</p>
+        </div>
+    </div>
+    <div class="dashboard-summary">
+        <h3>Cloud Resource Summary</h3>
+        <p>
+            You are currently viewing
+            <strong>{{ total_resources }}</strong>
+            cloud resources.
+        </p>
+        <p>
+            <strong>{{ running_resources }}</strong> are running,
+            <strong>{{ stopped_resources }}</strong> are stopped,
+            and <strong>{{ active_resources }}</strong> are active.
+        </p>
+        <p class="last-updated">
+            Last updated: {{ last_updated }}
+        </p>
+    </div>
+    <a href="/add" class="add-button">Add Cloud Resource</a>
+    <form method="GET" action="/" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search resources..."
+            value="{{ search }}"
+        >
+        <select name="type">
+            <option value="">All Types</option>
+            <option value="EC2"
+                {% if resource_type == "EC2" %}selected{% endif %}>
+                EC2
+            </option>
+            <option value="S3"
+                {% if resource_type == "S3" %}selected{% endif %}>
+                S3
+            </option>
+            <option value="RDS"
+                {% if resource_type == "RDS" %}selected{% endif %}>
+                RDS
+            </option>
+        </select>
+        <select name="status">
+            <option value="">All Statuses</option>
+            <option value="Running"
+                {% if status == "Running" %}selected{% endif %}>
+                Running
+            </option>
+            <option value="Stopped"
+                {% if status == "Stopped" %}selected{% endif %}>
+                Stopped
+            </option>
+            <option value="Active"
+                {% if status == "Active" %}selected{% endif %}>
+                Active
+            </option>
+        </select>
+        <select name="region">
+            <option value="">All Regions</option>
+            {% for item in regions %}
+                <option value="{{ item.region }}"
+                    {% if region == item.region %}selected{% endif %}>
+                    {{ item.region }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+        <a href="/" class="clear-button">Clear</a>
+    </form>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Region</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for resource in resources %}
+        <tr>
+            <td>{{ resource.name }}</td>
+            <td>{{ resource.type }}</td>
+            <td>{{ resource.region }}</td>
+            <td>
+                {% if resource.status == "Active" %}
+                    <span class="status active">Active</span>
+                {% elif resource.status == "Running" %}
+                    <span class="status active">Running</span>
+                {% elif resource.status == "Stopped" %}
+                    <span class="status active">Stopped</span>
+                {% else %}
+                    <span class="status">{{ resource.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="/edit/{{ resource.id }}" class="edit-button">Edit</a>
+
+                <a href="/delete/{{ resource.id }}" class="delete-button">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+</body>
+</html>

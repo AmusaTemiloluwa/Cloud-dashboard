@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+ <head>
+    <title>Add Cloud Resource</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"
+</head>
+<body>
+    <div class="container">
+        <h1>Add Cloud Resource</h1>
+        <form method="POST" class="resource-form">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+            <label>Type:</label>
+            <select name="type" required>
+                <option value="EC2">EC2</option>
+                <option value="S3">S3</option>
+                <option value="RDS">RDS</option>
+            </select>
+            <label>Rgion:</label>
+            <input type="text" name="region" placeholder="e.g. us-east-1" required>
+            <label>Status:</label>
+            <select name="status" required>
+                <option value="Running">Running</option>
+                <option value="Stopped">Stopped</option>
+                <option value="Active">Active</option>
+            </select>
+            <button type="submit" class="save-button">
+                Add Resource
+            </button>
+        </form>
+        <br>
+        <a href="/" class="back-button">Back to Dashboard</a>
+    </div>
+</body>
+</html>

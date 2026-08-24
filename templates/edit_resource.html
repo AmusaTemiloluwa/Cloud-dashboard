@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Cloud Resource</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Cloud Resource</h1>
+        <form method="POST" class="resource-form">
+            <label>Name:</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ resource.name }}"
+                required
+            >
+            <label>Type:</label>
+            <select name="type">
+                <option value="EC2"
+                    {% if resource.type == "EC2" %}selected{% endif %}>
+                    EC2
+                </option>
+                <option value="S3"
+                    {% if resource.type == "S3" %}selected{% endif %}>
+                    S3
+                </option>
+                <option value="RDS"
+                    {% if resource.type == "RDS" %}selected{% endif %}>
+                    RDS
+                </option>
+            </select>
+            <label>Region:</label>
+            <input
+                type="text"
+                name="region"
+                value="{{ resource.region }}"
+                required
+            >
+            <label>Status:</label>
+            <select name="status">
+                <option value="Running"
+                    {% if resource.status == "Running" %}selected{% endif %}>
+                    Running
+                </option>
+                <option value="Stopped"
+                    {% if resource.status == "Stopped" %}selected{% endif %}>
+                    Stopped
+                </option>
+                <option value="Active"
+                    {% if resource.status == "Active" %}selected{% endif %}>
+                    Active
+                </option>
+            </select>
+            <button type="submit" class="save-button">
+                Save Changes
+            </button>
+        </form>
+        <br>
+        <a href="/" class="back-button">Back to Dashboard</a>
+    </div>
+</body>
+</html>
