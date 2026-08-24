@@ -44,6 +44,21 @@
             Last updated: {{ last_updated }}
         </p>
     </div>
+    <div class="dashboard-summary">
+        <h3>Resource Breakdown</h3>
+        <p>
+            <strong>EC2:</strong>
+            {{ ec2_resources }}
+        </p>
+        <p>
+            <strong>S3:</strong>
+            {{ s3_resources }}
+        </p>
+        <p>
+            <strong>RDS:</strong>
+            {{ rds_resources }}
+        </p>
+    </div>
     <a href="/add" class="add-button">Add Cloud Resource</a>
     <form method="GET" action="/" class="search-form">
         <input

@@ -93,6 +93,18 @@ def home():
     1 for resource in resources
     if resource["status"] == "Active"
     )
+    ec2_resources = sum(
+        1 for resource in resources
+        if resource["type"] == "EC2"
+        )
+    s3_resources = sum(
+        1 for resource in resources
+        if resource["type"] == "S3"
+        )
+    rds_resources = sum(
+        1 for resource in resources
+        if resource["type"] == "RDS"
+        )
     connection.close()
     last_updated = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     return render_template(
@@ -102,6 +114,9 @@ def home():
         running_resources=running_resources,
         stopped_resources=stopped_resources,
         active_resources=active_resources,
+        ec2_resources=ec2_resources,
+        s3_resources=s3_resources,
+        rds_resources=rds_resources,
         search=search,
         resource_type=resource_type,
         status=status,
