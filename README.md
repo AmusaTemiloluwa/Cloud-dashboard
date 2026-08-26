@@ -80,3 +80,17 @@ Cloud Dashboard/
 │   └── edit_resource.html
 │
 └── venv/
+
+## Dashboard Screenshots
+
+### Dashboard Overview
+
+![Dashboard Overview](screenshot/dashboard-top.png.png)
+
+### Resource Summary
+
+![Resource Summary](screenshot/dashboard-summary.png.png)
+
+### Search and Filters
+
+![Search and Filters](screenshot/dashboard-filters-png.png)
